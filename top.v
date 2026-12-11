@@ -45,13 +45,42 @@ wire mode   = sw[0];        // 0 = stopwatch, 1= timer
 wire run    = sw[1];        // 0 = pause (circuit holds it state), 1 = run (counter increments/decrements)
 wire load   = sw[2];        // 1 = load value from load_value into timer counter, 0 = do nothing
 wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
+wire [5:0] stopOut;
+wire [5:0] timerOut;
+
+assign led[8:3] = stopOut;
+assign led[15:10] = timerOut;
 
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
+stopwatch stpwtch (
 
+    .clk(clk_1Hz),
+    .en(sw[1]),
+    .reset(btnC),
+    .state(stopOut)
+);
+    
 
 //Timer Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
 
+timer tim (
 
+    .clk(clk_1Hz),
+    .en(sw[1]),
+    .load(sw[2]),
+    .load_value(),
+    .reset(btnC),
+    .stateOut(timerOut)
+);
+
+mux switch (
+
+    .select(mode),
+    .In0(stopOut),
+    .In1(timerOut),
+    .dout(count)
+ );
+    
 endmodule

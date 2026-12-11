@@ -2,7 +2,6 @@ module dff(
     input d,
     input reset,
     input clk,
-    input en,
     output reg Q,
     output notQ
     
@@ -15,11 +14,10 @@ module dff(
             if (reset) 
             
             Q <= 1'b0;
-            else 
+            else
             Q <= d;
+
              
         
     end
-
-
 endmodule

@@ -74,7 +74,6 @@ assign w5 = sum5 & ~check;
 dff d0(
 .Q(state[0]),
 .d(w0),
-.en(enable),
 .reset(reset),
 .clk(clk)
 );
@@ -82,7 +81,6 @@ dff d0(
 dff d1(
 .Q(state[1]),
 .d(w1),
-.en(enable),
 .reset(reset),
 .clk(clk)
 );
@@ -90,7 +88,6 @@ dff d1(
 dff d2(
 .Q(state[2]),
 .d(w2),
-.en(enable),
 .reset(reset),
 .clk(clk)
 );
@@ -98,7 +95,6 @@ dff d2(
 dff d3(
 .Q(state[3]),
 .d(w3),
-.en(enable),
 .reset(reset),
 .clk(clk)
 );
@@ -106,7 +102,6 @@ dff d3(
 dff d4(
 .Q(state[4]),
 .d(w4),
-.en(enable),
 .reset(reset),
 .clk(clk)
 );
@@ -114,7 +109,6 @@ dff d4(
 dff d5(
 .Q(state[5]),
 .d(w5),
-.en(enable),
 .reset(reset),
 .clk(clk)
 );
@@ -125,7 +119,6 @@ dff d6(
 .Q(counter),
 .d(finalCheck),
 .reset(reset),
-.en(enable),
 .clk(clk)
 );
 
