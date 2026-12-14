@@ -34,53 +34,51 @@ seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) ,
 /********************************/
 
 /******** UNCOMMENT & UPDATE THIS SECTION ********/
-//wire "count" feeds in count value to seven segment display. This should be a 6-bit value
-//This will decide if seven segment display shows stopwatch count or timer count
-//wire [5:0] count = ;
+// 6-bit wire carrying stopwatch or timer count to the seven-segment display
+wire [5:0] count;
 
 /******** UPDATE THIS SECTION ********/
 /******* INITIALIZE STOPWATCH AND TIMER MODULE ***********/
 // Control signals
-wire mode   = sw[0];        // 0 = stopwatch, 1= timer
-wire run    = sw[1];        // 0 = pause (circuit holds it state), 1 = run (counter increments/decrements)
-wire load   = sw[2];        // 1 = load value from load_value into timer counter, 0 = do nothing
-wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
+wire mode   = sw[0];               // 0 = stopwatch, 1 = timer
+wire run    = sw[1];               // 0 = pause, 1 = run
+wire load   = sw[2];               // 1 = load value from load_value into timer
+wire [5:0] load_value = sw[15:10]; // 6-bit value to load into timer
+
+// Combine mode and run so only the selected counter runs
+wire sw_en    = ~mode & run;
+wire timer_en =  mode & run;
+
 wire [5:0] stopOut;
 wire [5:0] timerOut;
 
-assign led[8:3] = stopOut;
+assign led[8:3]   = stopOut;
 assign led[15:10] = timerOut;
 
-//Stopwatch Module Instance
-//Use "clk_1Hz" as clock signal to stopwatch and timer modules
-stopwatch stpwtch (
-
+// Stopwatch Module Instance (uses clk_1Hz)
+stopwatch stpwtch(
     .clk(clk_1Hz),
-    .en(sw[1]),
-    .reset(btnC),
+    .rst(btnC),
+    .en(sw_en),
     .state(stopOut)
 );
-    
 
-//Timer Module Instance
-//Use "clk_1Hz" as clock signal to stopwatch and timer modules
-
-timer tim (
-
+// Timer Module Instance (uses clk_1Hz)
+timer tim(
     .clk(clk_1Hz),
-    .en(sw[1]),
-    .load(sw[2]),
-    .load_value(),
-    .reset(btnC),
-    .stateOut(timerOut)
+    .rst(btnC),
+    .en(timer_en),
+    .load(load),
+    .load_value(load_value),
+    .state(timerOut)
 );
 
-mux switch (
-
+// Mux selecting stopwatch (0) or timer (1) for the 7-segment display
+mux switch(
     .select(mode),
     .In0(stopOut),
     .In1(timerOut),
     .dout(count)
- );
-    
+);
+
 endmodule
